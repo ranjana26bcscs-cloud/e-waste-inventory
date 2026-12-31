@@ -38,6 +38,7 @@ function InventoryTable({
   onSearchChange,
   onConditionChange,
   onDisposalStatusChange,
+  onEdit,
   onStatusFilterChange,
   searchText,
   statusFilter,
@@ -97,6 +98,7 @@ function InventoryTable({
               <th>CONDITION</th>
               <th>PURCHASE DATE</th>
               <th>DISPOSAL STATUS</th>
+              <th>ACTIONS</th>
             </tr>
           </thead>
           <tbody>
@@ -130,10 +132,19 @@ function InventoryTable({
                     {disposalStatuses.map((status) => <option key={status}>{status}</option>)}
                   </select>
                 </td>
+                <td>
+                  <button
+                    className="text-button edit-device-button"
+                    aria-label={`Edit ${item.name}`}
+                    onClick={() => onEdit(item)}
+                  >
+                    <Icon name="edit" size={14} /> Edit
+                  </button>
+                </td>
               </tr>
             ))}
             {items.length === 0 && (
-              <tr><td className="no-results" colSpan="7">No inventory items match your search.</td></tr>
+              <tr><td className="no-results" colSpan="8">No inventory items match your search.</td></tr>
             )}
           </tbody>
         </table>

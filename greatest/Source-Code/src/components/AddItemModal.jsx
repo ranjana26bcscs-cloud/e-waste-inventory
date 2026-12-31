@@ -36,7 +36,8 @@ function FieldError({ field, errors }) {
 function AddItemModal({
   defaultCondition,
   defaultDisposalStatus,
-  onAdd,
+  item,
+  onSave,
   onClose,
 }) {
   const [errors, setErrors] = useState({});
@@ -68,8 +69,8 @@ function AddItemModal({
       return;
     }
 
-    onAdd({
-      id: Date.now(),
+    onSave({
+      id: item ? item.id : Date.now(),
       name: values.name,
       category: values.category,
       quantity: Number(values.quantityText),
@@ -92,8 +93,12 @@ function AddItemModal({
           <div>
             <span className="modal-icon"><Icon name="box" /></span>
             <div>
-              <h2 id="modal-title">Add e-waste</h2>
-              <p>Add collected devices to your inventory.</p>
+              <h2 id="modal-title">{item ? "Edit device" : "Add e-waste"}</h2>
+              <p>
+                {item
+                  ? "Update the device details below."
+                  : "Add collected devices to your inventory."}
+              </p>
             </div>
           </div>
           <button className="icon-button" aria-label="Close form" onClick={onClose}>
@@ -103,7 +108,7 @@ function AddItemModal({
         <form noValidate onSubmit={handleSubmit} onChange={clearFieldError}>
           {Object.values(errors).some(Boolean) && (
             <div className="form-error-summary" role="alert">
-              Please correct the highlighted fields before adding this device.
+              Please correct the highlighted fields before saving this device.
             </div>
           )}
           <label>
@@ -111,6 +116,7 @@ function AddItemModal({
             <input
               name="name"
               placeholder="e.g. Dell Latitude 5420"
+              defaultValue={item ? item.name : ""}
               required
               maxLength="70"
               aria-invalid={Boolean(errors.name)}
@@ -123,7 +129,7 @@ function AddItemModal({
               Category
               <select
                 name="category"
-                defaultValue=""
+                defaultValue={item ? item.category : ""}
                 required
                 aria-invalid={Boolean(errors.category)}
                 aria-describedby={errors.category ? "category-error" : undefined}
@@ -140,7 +146,7 @@ function AddItemModal({
                 type="number"
                 min="1"
                 max="100000"
-                defaultValue="1"
+                defaultValue={item ? item.quantity : "1"}
                 required
                 aria-invalid={Boolean(errors.quantity)}
                 aria-describedby={errors.quantity ? "quantity-error" : undefined}
@@ -153,6 +159,7 @@ function AddItemModal({
             <input
               name="location"
               placeholder="e.g. Warehouse A"
+              defaultValue={item ? item.location : ""}
               required
               maxLength="50"
               aria-invalid={Boolean(errors.location)}
@@ -164,7 +171,7 @@ function AddItemModal({
             Condition
             <select
               name="condition"
-              defaultValue={defaultCondition}
+              defaultValue={item ? item.condition : defaultCondition}
               required
               aria-invalid={Boolean(errors.condition)}
               aria-describedby={errors.condition ? "condition-error" : undefined}
@@ -181,6 +188,7 @@ function AddItemModal({
             <input
               name="purchaseDate"
               type="date"
+              defaultValue={item ? item.purchaseDate : ""}
               required
               aria-invalid={Boolean(errors.purchaseDate)}
               aria-describedby={errors.purchaseDate ? "purchaseDate-error" : undefined}
@@ -191,7 +199,7 @@ function AddItemModal({
             Disposal status
             <select
               name="disposalStatus"
-              defaultValue={defaultDisposalStatus}
+              defaultValue={item ? item.disposalStatus : defaultDisposalStatus}
               required
               aria-invalid={Boolean(errors.disposalStatus)}
               aria-describedby={errors.disposalStatus ? "disposalStatus-error" : undefined}
@@ -204,7 +212,8 @@ function AddItemModal({
           <div className="modal-actions">
             <button type="button" className="secondary-button" onClick={onClose}>Cancel</button>
             <button type="submit" className="primary-button">
-              <Icon name="plus" size={17} /> Add to inventory
+              {item ? <Icon name="edit" size={16} /> : <Icon name="plus" size={17} />}
+              {item ? "Save changes" : "Add to inventory"}
             </button>
           </div>
         </form>

@@ -24,6 +24,7 @@ function App() {
   const [defaultCondition, setDefaultCondition] = useState("Needs inspection");
   const [defaultDisposalStatus, setDefaultDisposalStatus] = useState("Not disposed");
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
 
@@ -61,6 +62,7 @@ function App() {
         ),
       );
     },
+    onEdit: openEditItem,
     onStatusFilterChange: setStatusFilter,
     searchText,
     statusFilter,
@@ -78,14 +80,34 @@ function App() {
     setIsSidebarOpen(false);
   }
 
-  function addItem(newItem) {
-    setItems((currentItems) => [newItem, ...currentItems]);
+  function saveItem(savedItem) {
+    if (editingItem) {
+      setItems((currentItems) =>
+        currentItems.map((item) =>
+          item.id === editingItem.id ? savedItem : item,
+        ),
+      );
+    } else {
+      setItems((currentItems) => [savedItem, ...currentItems]);
+    }
     setIsFormOpen(false);
+    setEditingItem(null);
   }
 
   function openAddItem() {
+    setEditingItem(null);
     setIsFormOpen(true);
     setIsSidebarOpen(false);
+  }
+
+  function openEditItem(item) {
+    setEditingItem(item);
+    setIsFormOpen(true);
+  }
+
+  function closeItemForm() {
+    setIsFormOpen(false);
+    setEditingItem(null);
   }
 
   function renderPage() {
@@ -187,8 +209,9 @@ function App() {
         <AddItemModal
           defaultCondition={defaultCondition}
           defaultDisposalStatus={defaultDisposalStatus}
-          onAdd={addItem}
-          onClose={() => setIsFormOpen(false)}
+          item={editingItem}
+          onSave={saveItem}
+          onClose={closeItemForm}
         />
       )}
     </div>
