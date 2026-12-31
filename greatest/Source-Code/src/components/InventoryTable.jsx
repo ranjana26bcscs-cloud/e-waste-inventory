@@ -40,9 +40,13 @@ function InventoryTable({
   onDisposalStatusChange,
   onEdit,
   onDelete,
-  onStatusFilterChange,
+  onConditionFilterChange,
+  onDisposalFilterChange,
+  onClearFilters,
+  hasActiveFilters,
   searchText,
-  statusFilter,
+  conditionFilter,
+  disposalFilter,
 }) {
   const isDashboard = activePage === "Dashboard";
   const visibleItems = items;
@@ -71,22 +75,39 @@ function InventoryTable({
             onChange={(event) => onSearchChange(event.target.value)}
           />
         </label>
-        <label className="filter-field">
-          <span className="sr-only">Filter by status</span>
-          <select
-            value={statusFilter}
-            onChange={(event) => onStatusFilterChange(event.target.value)}
-          >
-            <option>All statuses</option>
-            <optgroup label="Condition">
+        <div className="table-filter-group">
+          <label className="filter-field condition-filter">
+            <span className="sr-only">Filter by condition</span>
+            <select
+              aria-label="Filter by condition"
+              value={conditionFilter}
+              onChange={(event) => onConditionFilterChange(event.target.value)}
+            >
+              <option>All conditions</option>
               {conditions.map((condition) => <option key={condition}>{condition}</option>)}
-            </optgroup>
-            <optgroup label="Disposal status">
+            </select>
+            <Icon name="down" size={15} />
+          </label>
+          <label className="filter-field disposal-filter">
+            <span className="sr-only">Filter by disposal status</span>
+            <select
+              aria-label="Filter by disposal status"
+              value={disposalFilter}
+              onChange={(event) => onDisposalFilterChange(event.target.value)}
+            >
+              <option>All disposal statuses</option>
               {disposalStatuses.map((status) => <option key={status}>{status}</option>)}
-            </optgroup>
-          </select>
-          <Icon name="down" size={15} />
-        </label>
+            </select>
+            <Icon name="down" size={15} />
+          </label>
+          <button
+            className="text-button table-clear-button"
+            onClick={onClearFilters}
+            disabled={!hasActiveFilters}
+          >
+            Clear filters
+          </button>
+        </div>
       </div>
       <div className="table-scroll" role="region" aria-label="Inventory table" tabIndex="0">
         <table>
@@ -154,7 +175,7 @@ function InventoryTable({
               </tr>
             ))}
             {items.length === 0 && (
-              <tr><td className="no-results" colSpan="8">No inventory items match your search.</td></tr>
+              <tr><td className="no-results" colSpan="8">No inventory items match your search or filters.</td></tr>
             )}
           </tbody>
         </table>

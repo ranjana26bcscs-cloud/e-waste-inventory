@@ -143,6 +143,11 @@ h1 { margin-bottom: 6px; color: #263b30; font-family: "Segoe UI", sans-serif; fo
 .filter-field { position: relative; display: flex; align-items: center; padding: 0 9px; border: 1px solid var(--border); border-radius: 6px; color: #78847b; background: #fff; }
 .filter-field select { min-width: 117px; height: 33px; padding-right: 20px; appearance: none; border: 0; outline: 0; color: #657369; background: transparent; font-size: 10px; cursor: pointer; }
 .filter-field svg { position: absolute; right: 8px; pointer-events: none; }
+.table-filter-group { display: flex; align-items: center; gap: 8px; }
+.condition-filter select { min-width: 124px; }
+.disposal-filter select { min-width: 148px; }
+.table-clear-button:disabled { color: #aab3ac; cursor: default; }
+.table-clear-button:disabled:hover { color: #aab3ac; }
 .table-scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
 thead { background: #f8faf8; }
@@ -247,9 +252,12 @@ td:first-child strong { vertical-align: middle; font-weight: 600; }
   .summary-trend { margin-top: 4px; }
   .panel { padding-right: 13px; padding-left: 13px; }
   .category-legend { gap: 9px; }
-  .table-controls { align-items: stretch; }
-  .search-field { flex: 1; }
+  .table-controls { align-items: stretch; flex-wrap: wrap; }
+  .search-field { flex: 1; min-width: 170px; }
+  .table-filter-group { width: 100%; justify-content: space-between; }
   .filter-field select { min-width: 90px; }
+  .condition-filter select { min-width: 110px; }
+  .disposal-filter select { min-width: 130px; }
   .report-stats { grid-template-columns: 1fr; }
   .settings-fields { grid-template-columns: 1fr; gap: 0; }
   .report-stats > div { display: grid; grid-template-columns: 38px 1fr; align-items: center; }
@@ -263,6 +271,7 @@ td:first-child strong { vertical-align: middle; font-weight: 600; }
   .welcome-row > .primary-button { align-self: flex-start; }
   .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-trend { font-size: 8px; }
+  .table-filter-group { flex-wrap: wrap; }
   .activity-item time { display: none; }
   .table-footer { font-size: 8px; }
 }

@@ -126,18 +126,19 @@ export function saveItems(items) {
   window.localStorage.setItem(storageKey, JSON.stringify(items));
 }
 
-export function filterInventory(items, searchText, statusFilter) {
+export function filterInventory(items, searchText, conditionFilter, disposalFilter) {
   const normalizedSearch = searchText.trim().toLowerCase();
   return items.filter((item) => {
     const matchesSearch =
       item.name.toLowerCase().includes(normalizedSearch) ||
       item.category.toLowerCase().includes(normalizedSearch) ||
       item.location.toLowerCase().includes(normalizedSearch);
-    const matchesStatus =
-      statusFilter === "All statuses" ||
-      item.condition === statusFilter ||
-      item.disposalStatus === statusFilter;
-    return matchesSearch && matchesStatus;
+    const matchesCondition =
+      conditionFilter === "All conditions" || item.condition === conditionFilter;
+    const matchesDisposal =
+      disposalFilter === "All disposal statuses" ||
+      item.disposalStatus === disposalFilter;
+    return matchesSearch && matchesCondition && matchesDisposal;
   });
 }
 

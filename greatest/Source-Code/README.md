@@ -32,7 +32,7 @@ src/
 ## Using the app
 
 - Add devices with their category, condition, purchase date, disposal status, quantity, and location.
-- Search instantly by device name, category, or location and filter by condition or disposal status.
+- Search instantly by device name, category, or location; combine condition and disposal status filters, or clear all filters.
 - Update a device's details, condition, or disposal status; delete devices after confirming the action.
 - Review category totals, recent updates, collections, and impact summaries.
 

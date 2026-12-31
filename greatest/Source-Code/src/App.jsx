@@ -20,7 +20,8 @@ function App() {
   const [items, setItems] = useState(loadItems);
   const [activePage, setActivePage] = useState("Dashboard");
   const [searchText, setSearchText] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All statuses");
+  const [conditionFilter, setConditionFilter] = useState("All conditions");
+  const [disposalFilter, setDisposalFilter] = useState("All disposal statuses");
   const [defaultCondition, setDefaultCondition] = useState("Needs inspection");
   const [defaultDisposalStatus, setDefaultDisposalStatus] = useState("Not disposed");
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -40,8 +41,8 @@ function App() {
 
   const summary = getInventorySummary(items);
   const filteredItems = useMemo(
-    () => filterInventory(items, searchText, statusFilter),
-    [items, searchText, statusFilter],
+    () => filterInventory(items, searchText, conditionFilter, disposalFilter),
+    [items, searchText, conditionFilter, disposalFilter],
   );
   const inventoryTableProps = {
     activePage,
@@ -64,9 +65,20 @@ function App() {
     },
     onEdit: openEditItem,
     onDelete: deleteItem,
-    onStatusFilterChange: setStatusFilter,
+    onConditionFilterChange: setConditionFilter,
+    onDisposalFilterChange: setDisposalFilter,
+    onClearFilters: () => {
+      setSearchText("");
+      setConditionFilter("All conditions");
+      setDisposalFilter("All disposal statuses");
+    },
+    hasActiveFilters:
+      Boolean(searchText.trim()) ||
+      conditionFilter !== "All conditions" ||
+      disposalFilter !== "All disposal statuses",
     searchText,
-    statusFilter,
+    conditionFilter,
+    disposalFilter,
   };
   const pageTitle = activePage === "Dashboard" ? "Good morning, Alex" : activePage;
   const todayLabel = new Intl.DateTimeFormat("en-US", {
