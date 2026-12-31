@@ -112,6 +112,30 @@ export function getInventorySummary(items) {
       .filter((item) => item.category === category)
       .reduce((total, item) => total + item.quantity, 0),
   }));
+  const conditionBreakdown = [
+    { name: "Damaged", quantity: getQuantityForStatus(items, "Damaged") },
+    { name: "Needs inspection", quantity: getQuantityForStatus(items, "Needs inspection") },
+    {
+      name: "Other statuses",
+      quantity: getQuantityForStatuses(items, [
+        "In storage",
+        "Ready to recycle",
+        "Recycled",
+      ]),
+    },
+  ];
+  const disposalBreakdown = [
+    { name: "Pending disposal", quantity: getQuantityForStatus(items, "Ready to recycle") },
+    { name: "Recycled", quantity: getQuantityForStatus(items, "Recycled") },
+    {
+      name: "Not yet disposed",
+      quantity: getQuantityForStatuses(items, [
+        "Needs inspection",
+        "Damaged",
+        "In storage",
+      ]),
+    },
+  ];
 
   return {
     totalDevices: items.reduce((total, item) => total + item.quantity, 0),
@@ -120,6 +144,8 @@ export function getInventorySummary(items) {
     damagedDevices: getQuantityForStatus(items, "Damaged"),
     activeCategories: new Set(items.map((item) => item.category)).size,
     categoryTotals,
+    conditionBreakdown,
+    disposalBreakdown,
     largestCategory: Math.max(1, ...categoryTotals.map((category) => category.quantity)),
   };
 }
@@ -127,5 +153,11 @@ export function getInventorySummary(items) {
 function getQuantityForStatus(items, status) {
   return items
     .filter((item) => item.status === status)
+    .reduce((total, item) => total + item.quantity, 0);
+}
+
+function getQuantityForStatuses(items, statuses) {
+  return items
+    .filter((item) => statuses.includes(item.status))
     .reduce((total, item) => total + item.quantity, 0);
 }

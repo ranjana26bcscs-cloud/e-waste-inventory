@@ -85,6 +85,8 @@ function App() {
       return (
         <OverviewPage
           categoryTotals={summary.categoryTotals}
+          conditionBreakdown={summary.conditionBreakdown}
+          disposalBreakdown={summary.disposalBreakdown}
           inventoryTableProps={inventoryTableProps}
           largestCategory={summary.largestCategory}
           onNavigate={navigateTo}
