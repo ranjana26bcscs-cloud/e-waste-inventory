@@ -35,6 +35,7 @@ src/
 - Search instantly by device name, category, or location; combine condition and disposal status filters, or clear all filters.
 - Update a device's details, condition, or disposal status; delete devices after confirming the action.
 - Review the dashboard's separate list of devices marked Pending for disposal.
+- Review total devices, condition breakdowns, and disposal statistics on the Reports page.
 - Review category totals, recent updates, collections, and impact summaries.
 
 The dashboard uses sample inventory the first time it is opened. Changes are stored in that browser only.

@@ -1,21 +1,27 @@
 import InventoryTable from "../components/InventoryTable.jsx";
 import Icon from "../components/Icon.jsx";
+import InventoryStatusCharts from "../components/InventoryStatusCharts.jsx";
 
-function ReportsPage({ inventoryTableProps, summary }) {
+function ReportsPage({
+  conditionBreakdown,
+  disposalBreakdown,
+  inventoryTableProps,
+  summary,
+}) {
   return (
     <>
       <section className="panel reports-panel">
         <div className="panel-heading">
           <div>
-            <h2>Environmental impact</h2>
-            <p>A quick look at your tracked e-waste.</p>
+            <h2>Inventory report</h2>
+            <p>A current overview of your tracked e-waste.</p>
           </div>
         </div>
         <div className="report-stats">
           <div>
             <span className="report-icon"><Icon name="leaf" /></span>
             <strong>{summary.totalDevices}</strong>
-            <span>items kept in circulation</span>
+            <span>total devices in inventory</span>
           </div>
           <div>
             <span className="report-icon"><Icon name="box" /></span>
@@ -29,9 +35,13 @@ function ReportsPage({ inventoryTableProps, summary }) {
           </div>
         </div>
         <p className="empty-note">
-          Add and update inventory to keep your impact report current.
+          Report totals update automatically as inventory changes.
         </p>
       </section>
+      <InventoryStatusCharts
+        conditionBreakdown={conditionBreakdown}
+        disposalBreakdown={disposalBreakdown}
+      />
       <InventoryTable {...inventoryTableProps} />
     </>
   );

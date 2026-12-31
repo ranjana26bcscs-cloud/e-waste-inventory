@@ -163,6 +163,8 @@ function App() {
     if (activePage === "Reports") {
       return (
         <ReportsPage
+          conditionBreakdown={summary.conditionBreakdown}
+          disposalBreakdown={summary.disposalBreakdown}
           inventoryTableProps={inventoryTableProps}
           summary={summary}
         />
