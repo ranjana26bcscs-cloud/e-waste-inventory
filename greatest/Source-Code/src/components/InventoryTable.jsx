@@ -1,4 +1,5 @@
 import Icon from "./Icon.jsx";
+import { inventoryStatuses } from "../utils/inventory.js";
 
 function getItemLabel(category) {
   if (category === "Laptops") return "LT";
@@ -17,16 +18,17 @@ function InventoryTable({
   searchText,
   statusFilter,
 }) {
-  const visibleItems = activePage === "Overview" ? items.slice(0, 4) : items;
+  const isDashboard = activePage === "Dashboard";
+  const visibleItems = isDashboard ? items.slice(0, 4) : items;
 
   return (
     <section className="panel inventory-panel">
       <div className="panel-heading inventory-heading">
         <div>
-          <h2>{activePage === "Overview" ? "Recent inventory" : "Inventory items"}</h2>
+          <h2>{isDashboard ? "Recent inventory" : "Inventory items"}</h2>
           <p>Track, review and manage your collected devices</p>
         </div>
-        {activePage === "Overview" && (
+        {isDashboard && (
           <button className="text-button" onClick={() => onNavigate("Inventory")}>
             View inventory <Icon name="arrow" size={15} />
           </button>
@@ -50,9 +52,7 @@ function InventoryTable({
             onChange={(event) => onStatusFilterChange(event.target.value)}
           >
             <option>All statuses</option>
-            <option>Ready to recycle</option>
-            <option>Needs inspection</option>
-            <option>In storage</option>
+            {inventoryStatuses.map((status) => <option key={status}>{status}</option>)}
           </select>
           <Icon name="down" size={15} />
         </label>
@@ -86,9 +86,7 @@ function InventoryTable({
                     value={item.status}
                     onChange={(event) => onStatusChange(item.id, event.target.value)}
                   >
-                    <option>Ready to recycle</option>
-                    <option>Needs inspection</option>
-                    <option>In storage</option>
+                    {inventoryStatuses.map((status) => <option key={status}>{status}</option>)}
                   </select>
                 </td>
                 <td>{item.date}</td>

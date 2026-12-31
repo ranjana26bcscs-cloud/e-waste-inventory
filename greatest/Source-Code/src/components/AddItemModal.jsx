@@ -1,7 +1,7 @@
-import { categories } from "../utils/inventory.js";
+import { categories, inventoryStatuses } from "../utils/inventory.js";
 import Icon from "./Icon.jsx";
 
-function AddItemModal({ onAdd, onClose }) {
+function AddItemModal({ defaultStatus, onAdd, onClose }) {
   function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -60,10 +60,8 @@ function AddItemModal({ onAdd, onClose }) {
           </label>
           <label>
             Status
-            <select name="status" defaultValue="Needs inspection">
-              <option>Needs inspection</option>
-              <option>Ready to recycle</option>
-              <option>In storage</option>
+            <select name="status" defaultValue={defaultStatus}>
+              {inventoryStatuses.map((status) => <option key={status}>{status}</option>)}
             </select>
           </label>
           <div className="modal-actions">

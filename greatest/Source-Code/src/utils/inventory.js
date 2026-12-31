@@ -6,6 +6,12 @@ export const categories = [
   "Small appliances",
 ];
 
+export const inventoryStatuses = [
+  "Needs inspection",
+  "Ready to recycle",
+  "In storage",
+];
+
 export const categoryColors = {
   Laptops: "#638f7d",
   "Mobile phones": "#91b38f",

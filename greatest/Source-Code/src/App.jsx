@@ -8,6 +8,7 @@ import CollectionsPage from "./pages/CollectionsPage.jsx";
 import InventoryPage from "./pages/InventoryPage.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
 import ReportsPage from "./pages/ReportsPage.jsx";
+import SettingsPage from "./pages/SettingsPage.jsx";
 import {
   filterInventory,
   getInventorySummary,
@@ -17,9 +18,10 @@ import {
 
 function App() {
   const [items, setItems] = useState(loadItems);
-  const [activePage, setActivePage] = useState("Overview");
+  const [activePage, setActivePage] = useState("Dashboard");
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState("All statuses");
+  const [defaultStatus, setDefaultStatus] = useState("Needs inspection");
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
@@ -55,7 +57,7 @@ function App() {
     searchText,
     statusFilter,
   };
-  const pageTitle = activePage === "Overview" ? "Good morning, Alex" : activePage;
+  const pageTitle = activePage === "Dashboard" ? "Good morning, Alex" : activePage;
   const todayLabel = new Intl.DateTimeFormat("en-US", {
     weekday: "long",
     month: "long",
@@ -73,8 +75,13 @@ function App() {
     setIsFormOpen(false);
   }
 
+  function openAddItem() {
+    setIsFormOpen(true);
+    setIsSidebarOpen(false);
+  }
+
   function renderPage() {
-    if (activePage === "Overview") {
+    if (activePage === "Dashboard") {
       return (
         <OverviewPage
           categoryTotals={summary.categoryTotals}
@@ -93,10 +100,19 @@ function App() {
       return <CollectionsPage inventoryTableProps={inventoryTableProps} />;
     }
 
+    if (activePage === "Reports") {
+      return (
+        <ReportsPage
+          inventoryTableProps={inventoryTableProps}
+          summary={summary}
+        />
+      );
+    }
+
     return (
-      <ReportsPage
-        inventoryTableProps={inventoryTableProps}
-        summary={summary}
+      <SettingsPage
+        defaultStatus={defaultStatus}
+        onDefaultStatusChange={setDefaultStatus}
       />
     );
   }
@@ -106,6 +122,7 @@ function App() {
       <Sidebar
         activePage={activePage}
         isOpen={isSidebarOpen}
+        onAddItem={openAddItem}
         onClose={() => setIsSidebarOpen(false)}
         onNavigate={navigateTo}
         totalItems={items.length}
@@ -119,19 +136,19 @@ function App() {
           <section className="welcome-row">
             <div>
               <div className="eyebrow">
-                {activePage === "Overview" ? todayLabel : "ECOCYCLE CENTER"}
+                {activePage === "Dashboard" ? todayLabel : "ECOCYCLE CENTER"}
               </div>
               <h1>
                 {pageTitle}
                 <span className="wave">✳</span>
               </h1>
               <p className="welcome-subtitle">
-                {activePage === "Overview"
+                {activePage === "Dashboard"
                   ? "Here’s what’s happening with your e-waste today."
                   : `Manage your ${activePage.toLowerCase()} and keep materials moving.`}
               </p>
             </div>
-            <button className="primary-button" onClick={() => setIsFormOpen(true)}>
+            <button className="primary-button" onClick={openAddItem}>
               <Icon name="plus" size={18} /> Add e-waste
             </button>
           </section>
@@ -155,7 +172,11 @@ function App() {
       </main>
 
       {isFormOpen && (
-        <AddItemModal onAdd={addItem} onClose={() => setIsFormOpen(false)} />
+        <AddItemModal
+          defaultStatus={defaultStatus}
+          onAdd={addItem}
+          onClose={() => setIsFormOpen(false)}
+        />
       )}
     </div>
   );

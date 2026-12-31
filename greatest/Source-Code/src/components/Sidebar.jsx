@@ -1,13 +1,22 @@
 import Icon from "./Icon.jsx";
 
 const navigation = [
-  { label: "Overview", icon: "grid" },
+  { label: "Dashboard", icon: "grid" },
   { label: "Inventory", icon: "box" },
-  { label: "Collections", icon: "truck" },
+  { label: "Add E-Waste", icon: "plus", action: "add" },
   { label: "Reports", icon: "chart" },
+  { label: "Settings", icon: "settings" },
 ];
 
-function Sidebar({ activePage, isOpen, onClose, onNavigate, totalItems, totalUnits }) {
+function Sidebar({
+  activePage,
+  isOpen,
+  onAddItem,
+  onClose,
+  onNavigate,
+  totalItems,
+  totalUnits,
+}) {
   return (
     <>
       {isOpen && (
@@ -18,7 +27,7 @@ function Sidebar({ activePage, isOpen, onClose, onNavigate, totalItems, totalUni
         />
       )}
       <aside className={`sidebar ${isOpen ? "sidebar-open" : ""}`}>
-        <a className="brand" href="#" onClick={() => onNavigate("Overview")}>
+        <a className="brand" href="#" onClick={() => onNavigate("Dashboard")}>
           <span className="brand-mark"><Icon name="leaf" size={22} /></span>
           <span>green<span className="brand-light">cycle</span></span>
         </a>
@@ -39,7 +48,13 @@ function Sidebar({ activePage, isOpen, onClose, onNavigate, totalItems, totalUni
             <button
               key={item.label}
               className={`nav-link ${activePage === item.label ? "nav-link-active" : ""}`}
-              onClick={() => onNavigate(item.label)}
+              onClick={() => {
+                if (item.action === "add") {
+                  onAddItem();
+                } else {
+                  onNavigate(item.label);
+                }
+              }}
             >
               <Icon name={item.icon} size={19} />
               <span>{item.label}</span>
