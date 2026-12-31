@@ -17,6 +17,18 @@ Open the local URL printed by Vite. To create a production build, run:
 npm run build
 ```
 
+## Project structure
+
+```text
+src/
+  components/  Shared interface pieces
+  pages/       Overview, inventory, collections, and reports views
+  styles/      App stylesheet
+  utils/       Inventory data and helper functions
+  App.jsx      State and page composition
+  main.jsx     React entry point
+```
+
 ## Using the app
 
 - Add e-waste with its category, quantity, location, and status.
