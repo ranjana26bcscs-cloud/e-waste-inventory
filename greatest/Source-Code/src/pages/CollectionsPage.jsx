@@ -27,7 +27,7 @@ function CollectionsPage({ inventoryTableProps }) {
           <span className="status-pill status-storage">Planning</span>
         </div>
         <p className="empty-note">
-          Need a pickup? Mark inventory as “Ready to recycle” and contact your recycling partner.
+          Need a pickup? Mark devices as “Pending disposal” and contact your recycling partner.
         </p>
       </section>
       <InventoryTable {...inventoryTableProps} />

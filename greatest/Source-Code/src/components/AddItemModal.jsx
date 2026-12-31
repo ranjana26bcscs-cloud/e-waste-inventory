@@ -1,7 +1,12 @@
-import { categories, inventoryStatuses } from "../utils/inventory.js";
+import { categories, conditions, disposalStatuses } from "../utils/inventory.js";
 import Icon from "./Icon.jsx";
 
-function AddItemModal({ defaultStatus, onAdd, onClose }) {
+function AddItemModal({
+  defaultCondition,
+  defaultDisposalStatus,
+  onAdd,
+  onClose,
+}) {
   function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -12,8 +17,9 @@ function AddItemModal({ defaultStatus, onAdd, onClose }) {
       category: formData.get("category"),
       quantity: Number(formData.get("quantity")),
       location: formData.get("location").trim(),
-      status: formData.get("status"),
-      date: "Just now",
+      condition: formData.get("condition"),
+      purchaseDate: formData.get("purchaseDate"),
+      disposalStatus: formData.get("disposalStatus"),
     });
   }
 
@@ -39,7 +45,7 @@ function AddItemModal({ defaultStatus, onAdd, onClose }) {
         </div>
         <form onSubmit={handleSubmit}>
           <label>
-            Item name
+            Device name
             <input name="name" placeholder="e.g. Dell Latitude 5420" required maxLength="70" />
           </label>
           <div className="form-row">
@@ -59,9 +65,21 @@ function AddItemModal({ defaultStatus, onAdd, onClose }) {
             <input name="location" placeholder="e.g. Warehouse A" required maxLength="50" />
           </label>
           <label>
-            Status
-            <select name="status" defaultValue={defaultStatus}>
-              {inventoryStatuses.map((status) => <option key={status}>{status}</option>)}
+            Condition
+            <select name="condition" defaultValue={defaultCondition} required>
+              {conditions.filter((condition) => condition !== "Not recorded").map((condition) => (
+                <option key={condition}>{condition}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Purchase date
+            <input name="purchaseDate" type="date" required />
+          </label>
+          <label>
+            Disposal status
+            <select name="disposalStatus" defaultValue={defaultDisposalStatus} required>
+              {disposalStatuses.map((status) => <option key={status}>{status}</option>)}
             </select>
           </label>
           <div className="modal-actions">

@@ -1,5 +1,5 @@
 import Icon from "./Icon.jsx";
-import { inventoryStatuses } from "../utils/inventory.js";
+import { conditions, disposalStatuses } from "../utils/inventory.js";
 
 function getItemLabel(category) {
   if (category === "Laptops") return "LT";
@@ -8,11 +8,27 @@ function getItemLabel(category) {
   return "PR";
 }
 
-function getStatusClass(status) {
-  if (status === "Ready to recycle") return "status-ready";
-  if (status === "Needs inspection" || status === "Damaged") return "status-inspection";
+function getConditionClass(condition) {
+  if (condition === "Good") return "status-ready";
+  if (condition === "Fair") return "status-storage";
+  if (condition === "Damaged") return "status-inspection";
+  if (condition === "Needs inspection") return "status-warning";
+  return "status-storage";
+}
+
+function getDisposalClass(status) {
+  if (status === "Pending disposal") return "status-inspection";
   if (status === "Recycled") return "status-recycled";
   return "status-storage";
+}
+
+function formatPurchaseDate(date) {
+  if (!date) return "Not recorded";
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(new Date(`${date}T00:00:00`));
 }
 
 function InventoryTable({
@@ -20,7 +36,8 @@ function InventoryTable({
   items,
   onNavigate,
   onSearchChange,
-  onStatusChange,
+  onConditionChange,
+  onDisposalStatusChange,
   onStatusFilterChange,
   searchText,
   statusFilter,
@@ -59,7 +76,12 @@ function InventoryTable({
             onChange={(event) => onStatusFilterChange(event.target.value)}
           >
             <option>All statuses</option>
-            {inventoryStatuses.map((status) => <option key={status}>{status}</option>)}
+            <optgroup label="Condition">
+              {conditions.map((condition) => <option key={condition}>{condition}</option>)}
+            </optgroup>
+            <optgroup label="Disposal status">
+              {disposalStatuses.map((status) => <option key={status}>{status}</option>)}
+            </optgroup>
           </select>
           <Icon name="down" size={15} />
         </label>
@@ -72,8 +94,9 @@ function InventoryTable({
               <th>CATEGORY</th>
               <th>QUANTITY</th>
               <th>LOCATION</th>
-              <th>STATUS</th>
-              <th>ADDED</th>
+              <th>CONDITION</th>
+              <th>PURCHASE DATE</th>
+              <th>DISPOSAL STATUS</th>
             </tr>
           </thead>
           <tbody>
@@ -88,19 +111,29 @@ function InventoryTable({
                 <td>{item.location}</td>
                 <td>
                   <select
-                    className={`status-select ${getStatusClass(item.status)}`}
-                    aria-label={`Status for ${item.name}`}
-                    value={item.status}
-                    onChange={(event) => onStatusChange(item.id, event.target.value)}
+                    className={`status-select ${getConditionClass(item.condition)}`}
+                    aria-label={`Condition for ${item.name}`}
+                    value={item.condition}
+                    onChange={(event) => onConditionChange(item.id, event.target.value)}
                   >
-                    {inventoryStatuses.map((status) => <option key={status}>{status}</option>)}
+                    {conditions.map((condition) => <option key={condition}>{condition}</option>)}
                   </select>
                 </td>
-                <td>{item.date}</td>
+                <td>{formatPurchaseDate(item.purchaseDate)}</td>
+                <td>
+                  <select
+                    className={`status-select ${getDisposalClass(item.disposalStatus)}`}
+                    aria-label={`Disposal status for ${item.name}`}
+                    value={item.disposalStatus}
+                    onChange={(event) => onDisposalStatusChange(item.id, event.target.value)}
+                  >
+                    {disposalStatuses.map((status) => <option key={status}>{status}</option>)}
+                  </select>
+                </td>
               </tr>
             ))}
             {items.length === 0 && (
-              <tr><td className="no-results" colSpan="6">No inventory items match your search.</td></tr>
+              <tr><td className="no-results" colSpan="7">No inventory items match your search.</td></tr>
             )}
           </tbody>
         </table>

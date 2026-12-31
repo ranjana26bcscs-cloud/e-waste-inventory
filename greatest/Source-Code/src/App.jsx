@@ -21,7 +21,8 @@ function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState("All statuses");
-  const [defaultStatus, setDefaultStatus] = useState("Needs inspection");
+  const [defaultCondition, setDefaultCondition] = useState("Needs inspection");
+  const [defaultDisposalStatus, setDefaultDisposalStatus] = useState("Not disposed");
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
@@ -46,10 +47,17 @@ function App() {
     items: filteredItems,
     onNavigate: navigateTo,
     onSearchChange: setSearchText,
-    onStatusChange: (itemId, newStatus) => {
+    onConditionChange: (itemId, condition) => {
       setItems((currentItems) =>
         currentItems.map((item) =>
-          item.id === itemId ? { ...item, status: newStatus } : item,
+          item.id === itemId ? { ...item, condition } : item,
+        ),
+      );
+    },
+    onDisposalStatusChange: (itemId, disposalStatus) => {
+      setItems((currentItems) =>
+        currentItems.map((item) =>
+          item.id === itemId ? { ...item, disposalStatus } : item,
         ),
       );
     },
@@ -113,8 +121,10 @@ function App() {
 
     return (
       <SettingsPage
-        defaultStatus={defaultStatus}
-        onDefaultStatusChange={setDefaultStatus}
+        defaultCondition={defaultCondition}
+        defaultDisposalStatus={defaultDisposalStatus}
+        onDefaultConditionChange={setDefaultCondition}
+        onDefaultDisposalStatusChange={setDefaultDisposalStatus}
       />
     );
   }
@@ -175,7 +185,8 @@ function App() {
 
       {isFormOpen && (
         <AddItemModal
-          defaultStatus={defaultStatus}
+          defaultCondition={defaultCondition}
+          defaultDisposalStatus={defaultDisposalStatus}
           onAdd={addItem}
           onClose={() => setIsFormOpen(false)}
         />

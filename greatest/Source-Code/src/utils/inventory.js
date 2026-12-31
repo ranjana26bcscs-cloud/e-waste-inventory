@@ -6,12 +6,18 @@ export const categories = [
   "Small appliances",
 ];
 
-export const inventoryStatuses = [
-  "Needs inspection",
-  "Ready to recycle",
-  "Recycled",
+export const conditions = [
+  "Good",
+  "Fair",
   "Damaged",
-  "In storage",
+  "Needs inspection",
+  "Not recorded",
+];
+
+export const disposalStatuses = [
+  "Not disposed",
+  "Pending disposal",
+  "Recycled",
 ];
 
 export const categoryColors = {
@@ -31,8 +37,9 @@ const starterItems = [
     category: "Laptops",
     quantity: 24,
     location: "Warehouse A",
-    status: "Ready to recycle",
-    date: "Today",
+    condition: "Good",
+    purchaseDate: "",
+    disposalStatus: "Pending disposal",
   },
   {
     id: 2,
@@ -40,8 +47,9 @@ const starterItems = [
     category: "Mobile phones",
     quantity: 18,
     location: "Warehouse B",
-    status: "Needs inspection",
-    date: "Today",
+    condition: "Needs inspection",
+    purchaseDate: "",
+    disposalStatus: "Not disposed",
   },
   {
     id: 3,
@@ -49,8 +57,9 @@ const starterItems = [
     category: "Monitors",
     quantity: 12,
     location: "Warehouse A",
-    status: "In storage",
-    date: "Yesterday",
+    condition: "Not recorded",
+    purchaseDate: "",
+    disposalStatus: "Not disposed",
   },
   {
     id: 4,
@@ -58,8 +67,9 @@ const starterItems = [
     category: "Printers",
     quantity: 7,
     location: "Warehouse C",
-    status: "Ready to recycle",
-    date: "Yesterday",
+    condition: "Good",
+    purchaseDate: "",
+    disposalStatus: "Pending disposal",
   },
   {
     id: 5,
@@ -67,25 +77,49 @@ const starterItems = [
     category: "Laptops",
     quantity: 5,
     location: "Warehouse B",
-    status: "Needs inspection",
-    date: "Dec 28, 2026",
+    condition: "Needs inspection",
+    purchaseDate: "",
+    disposalStatus: "Not disposed",
   },
 ];
 
 export function loadItems() {
   try {
     const savedItems = window.localStorage.getItem(storageKey);
-    if (!savedItems) return starterItems;
+    if (!savedItems) return starterItems.map(migrateInventoryItem);
 
     const parsedItems = JSON.parse(savedItems);
     if (!Array.isArray(parsedItems)) {
       throw new Error("Saved inventory must be a list.");
     }
-    return parsedItems;
+    return parsedItems.map(migrateInventoryItem);
   } catch (error) {
     console.error("Could not load saved inventory.", error);
     return starterItems;
   }
+}
+
+function migrateInventoryItem(item) {
+  const { status, date, ...savedItem } = item;
+  const legacyCondition =
+    status === "Damaged"
+      ? "Damaged"
+      : status === "Needs inspection"
+        ? "Needs inspection"
+        : "Not recorded";
+  const legacyDisposalStatus =
+    status === "Ready to recycle"
+      ? "Pending disposal"
+      : status === "Recycled"
+        ? "Recycled"
+        : "Not disposed";
+
+  return {
+    ...savedItem,
+    condition: item.condition || legacyCondition,
+    purchaseDate: item.purchaseDate || "",
+    disposalStatus: item.disposalStatus || legacyDisposalStatus,
+  };
 }
 
 export function saveItems(items) {
@@ -100,7 +134,9 @@ export function filterInventory(items, searchText, statusFilter) {
       item.category.toLowerCase().includes(normalizedSearch) ||
       item.location.toLowerCase().includes(normalizedSearch);
     const matchesStatus =
-      statusFilter === "All statuses" || item.status === statusFilter;
+      statusFilter === "All statuses" ||
+      item.condition === statusFilter ||
+      item.disposalStatus === statusFilter;
     return matchesSearch && matchesStatus;
   });
 }
@@ -113,35 +149,23 @@ export function getInventorySummary(items) {
       .reduce((total, item) => total + item.quantity, 0),
   }));
   const conditionBreakdown = [
-    { name: "Damaged", quantity: getQuantityForStatus(items, "Damaged") },
-    { name: "Needs inspection", quantity: getQuantityForStatus(items, "Needs inspection") },
-    {
-      name: "Other statuses",
-      quantity: getQuantityForStatuses(items, [
-        "In storage",
-        "Ready to recycle",
-        "Recycled",
-      ]),
-    },
+    ...conditions.map((condition) => ({
+      name: condition,
+      quantity: getQuantityForCondition(items, condition),
+    })),
   ];
   const disposalBreakdown = [
-    { name: "Pending disposal", quantity: getQuantityForStatus(items, "Ready to recycle") },
-    { name: "Recycled", quantity: getQuantityForStatus(items, "Recycled") },
-    {
-      name: "Not yet disposed",
-      quantity: getQuantityForStatuses(items, [
-        "Needs inspection",
-        "Damaged",
-        "In storage",
-      ]),
-    },
+    ...disposalStatuses.map((status) => ({
+      name: status,
+      quantity: getQuantityForDisposalStatus(items, status),
+    })),
   ];
 
   return {
     totalDevices: items.reduce((total, item) => total + item.quantity, 0),
-    pendingDisposal: getQuantityForStatus(items, "Ready to recycle"),
-    recycledDevices: getQuantityForStatus(items, "Recycled"),
-    damagedDevices: getQuantityForStatus(items, "Damaged"),
+    pendingDisposal: getQuantityForDisposalStatus(items, "Pending disposal"),
+    recycledDevices: getQuantityForDisposalStatus(items, "Recycled"),
+    damagedDevices: getQuantityForCondition(items, "Damaged"),
     activeCategories: new Set(items.map((item) => item.category)).size,
     categoryTotals,
     conditionBreakdown,
@@ -150,14 +174,14 @@ export function getInventorySummary(items) {
   };
 }
 
-function getQuantityForStatus(items, status) {
+function getQuantityForCondition(items, condition) {
   return items
-    .filter((item) => item.status === status)
+    .filter((item) => item.condition === condition)
     .reduce((total, item) => total + item.quantity, 0);
 }
 
-function getQuantityForStatuses(items, statuses) {
+function getQuantityForDisposalStatus(items, status) {
   return items
-    .filter((item) => statuses.includes(item.status))
+    .filter((item) => item.disposalStatus === status)
     .reduce((total, item) => total + item.quantity, 0);
 }

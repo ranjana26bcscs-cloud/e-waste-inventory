@@ -48,13 +48,13 @@ function InventoryStatusCharts({ conditionBreakdown, disposalBreakdown }) {
     <section className="status-charts-grid" aria-label="Inventory status charts">
       <StatusBarChart
         title="Device conditions"
-        description="Grouped by damage and inspection status"
+        description="Current condition of recorded devices"
         items={conditionBreakdown}
         color="amber"
       />
       <StatusBarChart
         title="Disposal status"
-        description="Progress from pickup queue to recycling"
+        description="Current disposal progress for devices"
         items={disposalBreakdown}
         color="green"
       />
