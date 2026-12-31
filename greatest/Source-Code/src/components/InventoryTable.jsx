@@ -43,7 +43,7 @@ function InventoryTable({
   statusFilter,
 }) {
   const isDashboard = activePage === "Dashboard";
-  const visibleItems = isDashboard ? items.slice(0, 4) : items;
+  const visibleItems = items;
 
   return (
     <section className="panel inventory-panel">
@@ -86,11 +86,11 @@ function InventoryTable({
           <Icon name="down" size={15} />
         </label>
       </div>
-      <div className="table-scroll">
+      <div className="table-scroll" role="region" aria-label="Inventory table" tabIndex="0">
         <table>
           <thead>
             <tr>
-              <th>ITEM NAME</th>
+              <th>DEVICE NAME</th>
               <th>CATEGORY</th>
               <th>QUANTITY</th>
               <th>LOCATION</th>
