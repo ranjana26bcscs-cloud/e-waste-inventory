@@ -14,13 +14,13 @@ function ReportsPage({ inventoryTableProps, summary }) {
         <div className="report-stats">
           <div>
             <span className="report-icon"><Icon name="leaf" /></span>
-            <strong>{summary.totalUnits}</strong>
+            <strong>{summary.totalDevices}</strong>
             <span>items kept in circulation</span>
           </div>
           <div>
             <span className="report-icon"><Icon name="box" /></span>
-            <strong>{summary.readyItems}</strong>
-            <span>batches ready to recycle</span>
+            <strong>{summary.pendingDisposal}</strong>
+            <span>devices pending disposal</span>
           </div>
           <div>
             <span className="report-icon"><Icon name="grid" /></span>

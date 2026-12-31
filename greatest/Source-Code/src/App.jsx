@@ -126,7 +126,7 @@ function App() {
         onClose={() => setIsSidebarOpen(false)}
         onNavigate={navigateTo}
         totalItems={items.length}
-        totalUnits={summary.totalUnits}
+        totalUnits={summary.totalDevices}
       />
 
       <main className="main-area">

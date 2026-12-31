@@ -9,6 +9,8 @@ export const categories = [
 export const inventoryStatuses = [
   "Needs inspection",
   "Ready to recycle",
+  "Recycled",
+  "Damaged",
   "In storage",
 ];
 
@@ -112,11 +114,18 @@ export function getInventorySummary(items) {
   }));
 
   return {
-    totalUnits: items.reduce((total, item) => total + item.quantity, 0),
-    readyItems: items.filter((item) => item.status === "Ready to recycle").length,
-    needsInspection: items.filter((item) => item.status === "Needs inspection").length,
+    totalDevices: items.reduce((total, item) => total + item.quantity, 0),
+    pendingDisposal: getQuantityForStatus(items, "Ready to recycle"),
+    recycledDevices: getQuantityForStatus(items, "Recycled"),
+    damagedDevices: getQuantityForStatus(items, "Damaged"),
     activeCategories: new Set(items.map((item) => item.category)).size,
     categoryTotals,
     largestCategory: Math.max(1, ...categoryTotals.map((category) => category.quantity)),
   };
+}
+
+function getQuantityForStatus(items, status) {
+  return items
+    .filter((item) => item.status === status)
+    .reduce((total, item) => total + item.quantity, 0);
 }

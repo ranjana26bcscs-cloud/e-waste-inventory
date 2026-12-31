@@ -8,6 +8,13 @@ function getItemLabel(category) {
   return "PR";
 }
 
+function getStatusClass(status) {
+  if (status === "Ready to recycle") return "status-ready";
+  if (status === "Needs inspection" || status === "Damaged") return "status-inspection";
+  if (status === "Recycled") return "status-recycled";
+  return "status-storage";
+}
+
 function InventoryTable({
   activePage,
   items,
@@ -81,7 +88,7 @@ function InventoryTable({
                 <td>{item.location}</td>
                 <td>
                   <select
-                    className={`status-select ${item.status === "Ready to recycle" ? "status-ready" : item.status === "Needs inspection" ? "status-inspection" : "status-storage"}`}
+                    className={`status-select ${getStatusClass(item.status)}`}
                     aria-label={`Status for ${item.name}`}
                     value={item.status}
                     onChange={(event) => onStatusChange(item.id, event.target.value)}

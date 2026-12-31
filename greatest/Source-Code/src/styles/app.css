@@ -147,6 +147,7 @@ td:first-child strong { vertical-align: middle; font-weight: 600; }
 .status-select { max-width: 138px; padding: 5px 19px 5px 8px; border: 0; border-radius: 5px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237c8980' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 5px center; font-size: 8px; cursor: pointer; }
 .status-ready { color: #52815e; background-color: #edf5ec; }
 .status-inspection { color: #a37a3f; background-color: #faf3e6; }
+.status-recycled { color: #39775d; background-color: #e5f3ea; }
 .status-storage { color: #718396; background-color: #eff3f6; }
 .no-results { height: 82px; color: #9aa39d; text-align: center; }
 .table-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 45px; color: #969f99; font-size: 9px; }
