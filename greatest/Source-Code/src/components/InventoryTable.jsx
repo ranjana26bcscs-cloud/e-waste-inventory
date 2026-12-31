@@ -65,8 +65,8 @@ function InventoryTable({
           <Icon name="search" size={18} />
           <input
             type="search"
-            placeholder="Search items..."
-            aria-label="Search inventory"
+            placeholder="Search by device name or category..."
+            aria-label="Search by device name or category"
             value={searchText}
             onChange={(event) => onSearchChange(event.target.value)}
           />
