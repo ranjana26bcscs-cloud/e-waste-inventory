@@ -63,6 +63,7 @@ function App() {
       );
     },
     onEdit: openEditItem,
+    onDelete: deleteItem,
     onStatusFilterChange: setStatusFilter,
     searchText,
     statusFilter,
@@ -103,6 +104,16 @@ function App() {
   function openEditItem(item) {
     setEditingItem(item);
     setIsFormOpen(true);
+  }
+
+  function deleteItem(item) {
+    if (!window.confirm(`Delete "${item.name}" from inventory? This action cannot be undone.`)) {
+      return;
+    }
+
+    setItems((currentItems) =>
+      currentItems.filter((currentItem) => currentItem.id !== item.id),
+    );
   }
 
   function closeItemForm() {

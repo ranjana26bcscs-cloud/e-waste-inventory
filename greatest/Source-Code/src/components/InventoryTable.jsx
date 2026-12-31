@@ -39,6 +39,7 @@ function InventoryTable({
   onConditionChange,
   onDisposalStatusChange,
   onEdit,
+  onDelete,
   onStatusFilterChange,
   searchText,
   statusFilter,
@@ -133,13 +134,22 @@ function InventoryTable({
                   </select>
                 </td>
                 <td>
-                  <button
-                    className="text-button edit-device-button"
-                    aria-label={`Edit ${item.name}`}
-                    onClick={() => onEdit(item)}
-                  >
-                    <Icon name="edit" size={14} /> Edit
-                  </button>
+                  <div className="device-actions">
+                    <button
+                      className="text-button edit-device-button"
+                      aria-label={`Edit ${item.name}`}
+                      onClick={() => onEdit(item)}
+                    >
+                      <Icon name="edit" size={14} /> Edit
+                    </button>
+                    <button
+                      className="text-button delete-device-button"
+                      aria-label={`Delete ${item.name}`}
+                      onClick={() => onDelete(item)}
+                    >
+                      <Icon name="trash" size={14} /> Delete
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}

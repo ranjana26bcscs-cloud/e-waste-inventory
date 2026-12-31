@@ -152,7 +152,10 @@ td:first-child { display: table-cell; color: #47574d; font-size: 10px; }
 td:first-child strong { vertical-align: middle; font-weight: 600; }
 .item-avatar { display: inline-grid; width: 28px; height: 28px; margin-right: 8px; place-items: center; border-radius: 7px; color: #64806c; background: #edf2eb; font-size: 8px; font-weight: 700; vertical-align: middle; }
 .quantity { color: #46564a; }
-.edit-device-button { min-height: 30px; padding: 0 6px; }
+.device-actions { display: flex; align-items: center; gap: 8px; }
+.edit-device-button, .delete-device-button { min-height: 30px; padding: 0 6px; }
+.delete-device-button { color: #ad5b52; }
+.delete-device-button:hover { color: #843a34; }
 .status-select { max-width: 138px; padding: 5px 19px 5px 8px; border: 0; border-radius: 5px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237c8980' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 5px center; font-size: 8px; cursor: pointer; }
 .status-ready { color: #52815e; background-color: #edf5ec; }
 .status-inspection { color: #a37a3f; background-color: #faf3e6; }
