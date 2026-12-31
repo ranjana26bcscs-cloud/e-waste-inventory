@@ -22,7 +22,7 @@ button { cursor: pointer; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #96cbb1; outline-offset: 2px; }
 
 .app-shell { min-height: 100vh; }
-.sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; display: flex; flex-direction: column; width: 248px; padding: 27px 17px 16px; background: #fff; border-right: 1px solid var(--border); }
+.sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; display: flex; flex-direction: column; width: 248px; padding: 27px 17px 16px; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-right: 1px solid var(--border); }
 .brand { display: flex; align-items: center; gap: 10px; margin: 0 0 38px 7px; color: #234135; text-decoration: none; font-family: "Segoe UI", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: -1.1px; }
 .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; color: #fff; background: var(--green); }
 .brand-light { color: #7a9a88; font-weight: 500; }
@@ -200,7 +200,7 @@ td:first-child strong { vertical-align: middle; font-weight: 600; }
 }
 
 @media (max-width: 700px) {
-  .sidebar { width: 258px; transform: translateX(-100%); transition: transform .2s ease; }
+  .sidebar { width: min(258px, calc(100vw - 40px)); transform: translateX(-100%); transition: transform .2s ease; }
   .sidebar.sidebar-open { transform: translateX(0); }
   .sidebar-backdrop { position: fixed; inset: 0; z-index: 19; display: block; border: 0; background: #18251e68; }
   .main-area { margin-left: 0; }
