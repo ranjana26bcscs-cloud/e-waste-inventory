@@ -40,6 +40,10 @@ function App() {
   }, [items]);
 
   const summary = getInventorySummary(items);
+  const pendingDisposalItems = useMemo(
+    () => items.filter((item) => item.disposalStatus === "Pending"),
+    [items],
+  );
   const filteredItems = useMemo(
     () => filterInventory(items, searchText, conditionFilter, disposalFilter),
     [items, searchText, conditionFilter, disposalFilter],
@@ -141,6 +145,7 @@ function App() {
           conditionBreakdown={summary.conditionBreakdown}
           disposalBreakdown={summary.disposalBreakdown}
           inventoryTableProps={inventoryTableProps}
+          pendingDisposalItems={pendingDisposalItems}
           largestCategory={summary.largestCategory}
           onNavigate={navigateTo}
         />

@@ -135,6 +135,7 @@ h1 { margin-bottom: 6px; color: #263b30; font-family: "Segoe UI", sans-serif; fo
 .activity-footer { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 12px 0; border: 0; color: #57876c; background: transparent; font-size: 9px; font-weight: 600; }
 
 .inventory-panel { margin-bottom: 15px; padding-bottom: 0; }
+.pending-disposal-panel { margin-bottom: 15px; padding-bottom: 0; }
 .inventory-heading { align-items: center; }
 .table-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 17px 0 12px; }
 .search-field { display: flex; width: min(270px, 100%); align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; color: #a0aaa3; background: #fff; }

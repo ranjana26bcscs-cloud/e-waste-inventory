@@ -1,6 +1,7 @@
 import CategoryChart from "../components/CategoryChart.jsx";
 import InventoryTable from "../components/InventoryTable.jsx";
 import InventoryStatusCharts from "../components/InventoryStatusCharts.jsx";
+import PendingDisposalSection from "../components/PendingDisposalSection.jsx";
 import RecentActivity from "../components/RecentActivity.jsx";
 
 function OverviewPage({
@@ -8,6 +9,7 @@ function OverviewPage({
   conditionBreakdown,
   disposalBreakdown,
   inventoryTableProps,
+  pendingDisposalItems,
   largestCategory,
   onNavigate,
 }) {
@@ -21,6 +23,7 @@ function OverviewPage({
         conditionBreakdown={conditionBreakdown}
         disposalBreakdown={disposalBreakdown}
       />
+      <PendingDisposalSection items={pendingDisposalItems} />
       <InventoryTable {...inventoryTableProps} />
     </>
   );

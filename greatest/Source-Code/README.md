@@ -34,6 +34,7 @@ src/
 - Add devices with their category, condition, purchase date, disposal status (Pending, Scheduled, or Recycled), quantity, and location.
 - Search instantly by device name, category, or location; combine condition and disposal status filters, or clear all filters.
 - Update a device's details, condition, or disposal status; delete devices after confirming the action.
+- Review the dashboard's separate list of devices marked Pending for disposal.
 - Review category totals, recent updates, collections, and impact summaries.
 
 The dashboard uses sample inventory the first time it is opened. Changes are stored in that browser only.
