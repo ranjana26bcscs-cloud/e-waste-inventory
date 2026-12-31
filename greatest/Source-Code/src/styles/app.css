@@ -166,6 +166,8 @@ td:first-child strong { vertical-align: middle; font-weight: 600; }
 .status-ready { color: #52815e; background-color: #edf5ec; }
 .status-inspection { color: #a37a3f; background-color: #faf3e6; }
 .status-warning { color: #a37a3f; background-color: #faf3e6; }
+.status-pending { color: #a37a3f; background-color: #faf3e6; }
+.status-scheduled { color: #718396; background-color: #eff3f6; }
 .status-recycled { color: #39775d; background-color: #e5f3ea; }
 .status-storage { color: #718396; background-color: #eff3f6; }
 .no-results { height: 82px; color: #9aa39d; text-align: center; }

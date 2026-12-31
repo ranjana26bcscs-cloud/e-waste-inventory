@@ -27,7 +27,7 @@ function PendingDisposalSection({ items }) {
                 <td><b className="quantity">{item.quantity}</b> units</td>
                 <td>{item.location}</td>
                 <td>{item.condition}</td>
-                <td><span className="status-pill status-inspection">Pending</span></td>
+                <td><span className="status-pill status-pending">Pending</span></td>
               </tr>
             ))}
             {items.length === 0 && (

@@ -17,9 +17,9 @@ function getConditionClass(condition) {
 }
 
 function getDisposalClass(status) {
-  if (status === "Pending") return "status-inspection";
-  if (status === "Recycled") return "status-recycled";
-  return "status-storage";
+  if (status === "Pending") return "status-pending";
+  if (status === "Scheduled") return "status-scheduled";
+  return "status-recycled";
 }
 
 function formatPurchaseDate(date) {
