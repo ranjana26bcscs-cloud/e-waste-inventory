@@ -23,7 +23,7 @@ function App() {
   const [conditionFilter, setConditionFilter] = useState("All conditions");
   const [disposalFilter, setDisposalFilter] = useState("All disposal statuses");
   const [defaultCondition, setDefaultCondition] = useState("Needs inspection");
-  const [defaultDisposalStatus, setDefaultDisposalStatus] = useState("Not disposed");
+  const [defaultDisposalStatus, setDefaultDisposalStatus] = useState("Scheduled");
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

@@ -17,7 +17,7 @@ function getConditionClass(condition) {
 }
 
 function getDisposalClass(status) {
-  if (status === "Pending disposal") return "status-inspection";
+  if (status === "Pending") return "status-inspection";
   if (status === "Recycled") return "status-recycled";
   return "status-storage";
 }

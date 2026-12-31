@@ -15,8 +15,8 @@ export const conditions = [
 ];
 
 export const disposalStatuses = [
-  "Not disposed",
-  "Pending disposal",
+  "Pending",
+  "Scheduled",
   "Recycled",
 ];
 
@@ -39,7 +39,7 @@ const starterItems = [
     location: "Warehouse A",
     condition: "Good",
     purchaseDate: "",
-    disposalStatus: "Pending disposal",
+    disposalStatus: "Pending",
   },
   {
     id: 2,
@@ -49,7 +49,7 @@ const starterItems = [
     location: "Warehouse B",
     condition: "Needs inspection",
     purchaseDate: "",
-    disposalStatus: "Not disposed",
+    disposalStatus: "Scheduled",
   },
   {
     id: 3,
@@ -59,7 +59,7 @@ const starterItems = [
     location: "Warehouse A",
     condition: "Not recorded",
     purchaseDate: "",
-    disposalStatus: "Not disposed",
+    disposalStatus: "Scheduled",
   },
   {
     id: 4,
@@ -69,7 +69,7 @@ const starterItems = [
     location: "Warehouse C",
     condition: "Good",
     purchaseDate: "",
-    disposalStatus: "Pending disposal",
+    disposalStatus: "Pending",
   },
   {
     id: 5,
@@ -79,7 +79,7 @@ const starterItems = [
     location: "Warehouse B",
     condition: "Needs inspection",
     purchaseDate: "",
-    disposalStatus: "Not disposed",
+    disposalStatus: "Scheduled",
   },
 ];
 
@@ -109,16 +109,22 @@ function migrateInventoryItem(item) {
         : "Not recorded";
   const legacyDisposalStatus =
     status === "Ready to recycle"
-      ? "Pending disposal"
+      ? "Pending"
       : status === "Recycled"
         ? "Recycled"
-        : "Not disposed";
+        : "Scheduled";
+  const savedDisposalStatus =
+    item.disposalStatus === "Pending disposal"
+      ? "Pending"
+      : item.disposalStatus === "Not disposed"
+        ? "Scheduled"
+        : item.disposalStatus;
 
   return {
     ...savedItem,
     condition: item.condition || legacyCondition,
     purchaseDate: item.purchaseDate || "",
-    disposalStatus: item.disposalStatus || legacyDisposalStatus,
+    disposalStatus: savedDisposalStatus || legacyDisposalStatus,
   };
 }
 
@@ -164,7 +170,7 @@ export function getInventorySummary(items) {
 
   return {
     totalDevices: items.reduce((total, item) => total + item.quantity, 0),
-    pendingDisposal: getQuantityForDisposalStatus(items, "Pending disposal"),
+    pendingDisposal: getQuantityForDisposalStatus(items, "Pending"),
     recycledDevices: getQuantityForDisposalStatus(items, "Recycled"),
     damagedDevices: getQuantityForCondition(items, "Damaged"),
     activeCategories: new Set(items.map((item) => item.category)).size,
